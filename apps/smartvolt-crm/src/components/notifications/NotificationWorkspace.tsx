@@ -90,7 +90,7 @@ export default function NotificationWorkspace({
   if (!data)
     return (
       <main className="eng-work">
-        <h1>C 提醒</h1>
+        <h1>K 提醒</h1>
         <p role={error ? "alert" : "status"}>
           {error?.message ?? "讀取最新資料中…"}
         </p>
@@ -108,8 +108,8 @@ export default function NotificationWorkspace({
     <main className="eng-work">
       <header className="eng-header">
         <div>
-          <span className="eng-eyebrow">C REMINDERS</span>
-          <h1>有需要跟進，C 會提你</h1>
+          <span className="eng-eyebrow">K REMINDERS</span>
+          <h1>有需要跟進，K 會提你</h1>
           <p>根據實際派客、到期跟進同漏覆情況，整理你要留意嘅事。</p>
         </div>
         <Link href={`/company/${companyId}/crm/operations`}>
@@ -287,7 +287,7 @@ export default function NotificationWorkspace({
                 ["assignment", "新客／對話分派"],
                 ["followup", "到期跟進"],
                 ["sla", "超過真人回覆目標"],
-                ["observation", "C 根據正式紀錄整理嘅觀察"],
+                ["observation", "K 根據正式紀錄整理嘅觀察"],
                 ["website", "網站新查詢及真人接待要求"],
                 ["push", "離開工作台後接收裝置推播"],
               ] as const

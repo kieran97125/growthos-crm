@@ -183,7 +183,7 @@ test("mobile widget fits the viewport and keeps the composer reachable", async (
   await expect(frame.locator("body")).not.toHaveAttribute("data-error", /.+/);
 });
 
-test("C uses the merchant brand and preserves the human queue across answers and human-only preferences", async ({
+test("K uses the merchant brand and preserves the human queue across answers and human-only preferences", async ({
   page,
 }) => {
   const f = await install(page, { ai: true });
@@ -192,6 +192,7 @@ test("C uses the merchant brand and preserves the human queue across answers and
     "rgb(217, 119, 6)",
   );
   await expect(f.frame.locator("header")).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(f.frame.locator("header .icon")).toHaveText("K");
   await f.frame.getByRole("button", { name: "同真人傾", exact: true }).click();
   await expect(f.frame.locator("#waiting")).toBeVisible();
   await f.frame.getByRole("textbox", { name: "你嘅訊息" }).fill("想了解功能");
@@ -208,13 +209,14 @@ test("C uses the merchant brand and preserves the human queue across answers and
   await expect(
     f.frame.getByText("我可以幫你整理查詢及跟進。", { exact: true }),
   ).toBeVisible({ timeout: 10000 });
+  await expect(f.frame.locator(".message.c .byline")).toContainText("K · AI 助理");
   await expect(f.frame.locator("#waiting")).toBeVisible();
   await f.frame
     .getByRole("button", { name: "只要真人回覆", exact: true })
     .click();
-  await expect(f.frame.getByText("已選擇只由真人回覆；C 會等候")).toBeVisible();
+  await expect(f.frame.getByText("已選擇只由真人回覆；K 會等候")).toBeVisible();
   await f.frame
-    .getByRole("button", { name: "讓 C 繼續幫手", exact: true })
+    .getByRole("button", { name: "讓 K 繼續幫手", exact: true })
     .click();
   await expect(f.frame.locator("#waiting")).toBeVisible();
   expect(

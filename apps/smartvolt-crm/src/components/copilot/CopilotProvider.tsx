@@ -14,7 +14,7 @@ import {
   type RefObject,
 } from "react";
 import { X, ArrowUpRight, Sparkles } from "lucide-react";
-import { BrandMark } from "@/components/BrandMark";
+import { AssistantMark } from "@/components/AssistantMark";
 import Link from "next/link";
 import type {
   CopilotContext,
@@ -57,7 +57,7 @@ type CopilotState = {
 const Context = createContext<CopilotState | null>(null);
 export const useCopilot = () => useContext(Context);
 const shortError = (e: unknown) =>
-  e instanceof Error ? e.message : "C 暫時未能完成操作。";
+  e instanceof Error ? e.message : "K 暫時未能完成操作。";
 function idleInput() {
   const el = document.activeElement;
   return (
@@ -183,7 +183,7 @@ export function CopilotProvider({
         }),
         r = await fetch(endpoint + "?" + q, { cache: "no-store" }),
         data = await r.json();
-      if (!r.ok) throw Error(data.error ?? "未能讀取 C 工作資料。");
+      if (!r.ok) throw Error(data.error ?? "未能讀取 K 工作資料。");
       if (!data.ai || !Array.isArray(data.observations))
         throw Error("工作資料格式未能確認。");
       if (alive.current && version === readVersion.current) {
@@ -246,7 +246,7 @@ export function CopilotProvider({
     };
   }, [refresh, workScope]);
   async function act(data: Record<string, unknown>) {
-    // Preferences stay usable while C is thinking. They are independent,
+    // Preferences stay usable while K is thinking. They are independent,
     // reversible writes and retry the identical command after a lost response.
     if (data.action === "feedback") {
       const command = { ...data, commandId: crypto.randomUUID(), context };
@@ -357,7 +357,7 @@ export function CopilotProvider({
         throw Error(data.error ?? "生成結果未確認，請核對同一請求。");
       }
       if (data.state === "running") {
-        setNotice("C 仲處理緊同一請求；你可以繼續用其他功能，再核對結果。");
+        setNotice("K 仲處理緊同一請求；你可以繼續用其他功能，再核對結果。");
         return;
       }
       setPending(null);
@@ -525,11 +525,11 @@ export function CopilotProvider({
             <aside
               className="cc-peek"
               data-product={context.product}
-              aria-label="C 主動觀察"
+              aria-label="K 主動觀察"
             >
               <div>
-                <BrandMark size={26} />
-                <b>C 的新觀察</b>
+                <AssistantMark size={26} />
+                <b>K 的新觀察</b>
                 <button
                   aria-label="稍後提醒呢個觀察"
                   onClick={() => {
@@ -557,7 +557,7 @@ export function CopilotProvider({
                   setPeek(null);
                 }}
               >
-                同 C 一齊睇
+                同 K 一齊睇
                 <ArrowUpRight size={14} />
               </button>
             </aside>
@@ -567,24 +567,24 @@ export function CopilotProvider({
             id="convelta-c-dock"
             className="cc-dock"
             data-product={context.product}
-            aria-label="C 全能助手"
+            aria-label="K 全能助手"
           >
             <header>
-              <BrandMark size={30} />
+              <AssistantMark size={30} />
               <div>
-                <b>C</b>
+                <b>K</b>
                 <small>{context.customerId ? "目前客戶" : "Convelta AI"}</small>
               </div>
               <Link
                 className="cc-expand"
                 href={`/company/${companyId}/copilot?${new URLSearchParams({ product: context.product, ...(context.customerId ? { contact: context.customerId } : {}), ...(context.brandId ? { brand: context.brandId } : {}) })}`}
                 onClick={() => setOpen(false)}
-                aria-label="展開 C 工作台"
+                aria-label="展開 K 工作台"
               >
                 <ArrowUpRight size={17} />
               </Link>
               <button
-                aria-label="關閉 C 全能助手"
+                aria-label="關閉 K 全能助手"
                 onClick={() => setOpen(false)}
               >
                 <X size={19} />
@@ -599,7 +599,7 @@ export function CopilotProvider({
                 查看跟進提醒 →
               </Link>
             )}
-            <Suspense fallback={<p className="cc-status">正在開啟 C…</p>}>
+            <Suspense fallback={<p className="cc-status">正在開啟 K…</p>}>
               <Surface compact />
             </Suspense>
           </aside>
@@ -625,16 +625,16 @@ export function CLauncher({
       data-open={c.open}
       data-working={c.busy}
       data-product={c.context.product}
-      aria-label={c.open ? "收起 C 全能助手" : "開啟 C 全能助手"}
+      aria-label={c.open ? "收起 K 全能助手" : "開啟 K 全能助手"}
       aria-expanded={c.open}
       aria-controls={c.open ? "convelta-c-dock" : undefined}
       aria-describedby="c-position-help"
-      title={c.open ? "收起 C · 可拖動" : "同 C 傾 · 可拖動"}
+      title={c.open ? "收起 K · 可拖動" : "同 K 傾 · 可拖動"}
       onClick={() => c.setOpen(!c.open)}
     >
-      <span className="cc-fab-label">同 C 傾</span>
+      <span className="cc-fab-label">同 K 傾</span>
       <span className="cc-orb">
-        {c.open ? <X size={23} /> : <BrandMark size={42} />}
+        {c.open ? <X size={23} /> : <AssistantMark size={42} />}
       </span>
       {count > 0 && !c.open && (
         <i className="cc-fab-count" aria-label={`${count} 項新觀察`}>

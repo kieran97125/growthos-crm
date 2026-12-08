@@ -47,7 +47,7 @@ function websitePolls(captures: CapturedRequest[]) {
   );
 }
 
-test("CRM keeps the human request visible while C cooperates and offers explicit ownership controls", async ({
+test("CRM keeps the human request visible while K cooperates and offers explicit ownership controls", async ({
   page,
 }) => {
   const f = await mountIntegration(page, bundle, {
@@ -96,16 +96,16 @@ test("CRM keeps the human request visible while C cooperates and offers explicit
     createdAt: new Date().toISOString(),
   });
   await selectWebsite(page);
-  const context = page.getByRole("region", { name: "C 接待重點" });
+  const context = page.getByRole("region", { name: "K 接待重點" });
   await expect(context.getByText(/客人正等候真人回覆.*7 分鐘/)).toBeVisible();
   await expect(context.getByText("可否介紹接駁方式？")).toBeVisible();
-  await expect(page.locator(".wc-from-c")).toContainText("C · AI 助理");
+  await expect(page.locator(".wc-from-c")).toContainText("K · AI 助理");
   await page.getByRole("button", { name: "我來接待", exact: true }).click();
   await expect(context.getByText("接待：Synthetic owner")).toBeVisible();
   await expect(context.getByText(/客人正等候真人回覆/)).toBeVisible();
-  await page.getByRole("button", { name: "暫停 C 補答", exact: true }).click();
-  await expect(context.getByText("C 已暫停", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "恢復 C 補答", exact: true }).click();
+  await page.getByRole("button", { name: "暫停 K 補答", exact: true }).click();
+  await expect(context.getByText("K 已暫停", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "恢復 K 補答", exact: true }).click();
   await page
     .getByLabel("回覆網站訪客", { exact: true })
     .fill("我係真人同事，可以幫你介紹接駁。 ");
@@ -127,7 +127,7 @@ function customerWrites(captures: CapturedRequest[]) {
 
 async function expectClearOfCopilot(page: Page, sendButton: Locator) {
   const launcher = page.getByRole("button", {
-    name: "開啟 C 全能助手",
+    name: "開啟 K 全能助手",
     exact: true,
   });
   await expect(launcher).toBeVisible();
@@ -146,14 +146,14 @@ async function expectClearOfCopilot(page: Page, sendButton: Locator) {
           send.y + send.height <= c.y ||
           c.y + c.height <= send.y)
       );
-    }, "C launcher must leave the complete send-button hit target clear")
+    }, "K launcher must leave the complete send-button hit target clear")
     .toBe(true);
 }
 
 async function expectHeaderControlsInsideViewport(page: Page) {
   for (const control of [
     page.getByRole("link", { name: "切換至 POS", exact: true }),
-    page.getByRole("link", { name: "C 提醒", exact: true }),
+    page.getByRole("link", { name: "K 提醒", exact: true }),
     page.getByLabel("接客狀態：離線", { exact: true }),
     page.getByLabel("公司及帳戶選單", { exact: true }),
   ]) {

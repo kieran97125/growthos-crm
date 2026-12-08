@@ -14,7 +14,7 @@ export default function NotificationBell({ companyId }: { companyId: string }) {
     <Link
       className="cq-tool"
       href={`/company/${companyId}/crm/notifications`}
-      aria-label={`C 提醒${data?.total ? "，" + data.total + " 項待處理" : ""}`}
+      aria-label={`K 提醒${data?.total ? "，" + data.total + " 項待處理" : ""}`}
     >
       <Bell size={17} />
       <span>

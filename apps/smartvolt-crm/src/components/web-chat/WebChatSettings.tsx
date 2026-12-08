@@ -177,7 +177,7 @@ export default function WebChatSettings({
       if (saved) choose(saved);
       setNotice(
         action === "activate"
-          ? "網站聊天已啟用，C 會按你嘅接待設定運作。"
+          ? "網站聊天已啟用，K 會按你嘅接待設定運作。"
           : action === "verify"
             ? "網站已驗證，可以啟用聊天窗。"
             : enabled
@@ -224,9 +224,9 @@ export default function WebChatSettings({
     <main className="wc-settings">
       <header className="wc-settings-heading">
         <div>
-          <span className="wc-eyebrow">C · WEBSITE ASSISTANT</span>
-          <h1>為品牌設定 C</h1>
-          <p>配合品牌外觀，同步品牌公開知識，將 C 接到你嘅網站。</p>
+          <span className="wc-eyebrow">K · WEBSITE ASSISTANT</span>
+          <h1>為品牌設定 K</h1>
+          <p>配合品牌外觀，同步品牌公開知識，將 K 接到你嘅網站。</p>
         </div>
         <div className={`wc-status ${live?.enabled ? "enabled" : ""}`}>
           <span />
@@ -408,7 +408,7 @@ export default function WebChatSettings({
           <section className="wc-card">
             <div className="wc-card-heading">
               <h2>
-                <span>2</span>C 接待設定
+                <span>2</span>K 接待設定
               </h2>
               <MessageCircle size={20} />
             </div>
@@ -420,9 +420,9 @@ export default function WebChatSettings({
                 onChange={(e) => setAiEnabled(e.target.checked)}
               />
               <span>
-                <strong>C 自動介紹及回答問題</strong>
+                <strong>K 自動介紹及回答問題</strong>
                 <small>
-                  真人接待期間仍可補答；客人要求只同真人傾時，C 會等候。
+                  真人接待期間仍可補答；客人要求只同真人傾時，K 會等候。
                 </small>
               </span>
             </label>
@@ -442,8 +442,8 @@ export default function WebChatSettings({
                   <strong>{availableArticles.length} 篇可用知識</strong>
                   <p className="wc-help">
                     {aiKnowledgeMode === "brand_public"
-                      ? "自動同步同品牌已批核嘅網站 FAQ 同公開知識，新增或修改後毋須再設定 C。"
-                      : "目前沿用已指定嘅公開知識。改用自動同步後，新增及修改嘅公開 FAQ 亦會直接供 C 使用。"}
+                      ? "自動同步同品牌已批核嘅網站 FAQ 同公開知識，新增或修改後毋須再設定 K。"
+                      : "目前沿用已指定嘅公開知識。改用自動同步後，新增及修改嘅公開 FAQ 亦會直接供 K 使用。"}
                   </p>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export default function WebChatSettings({
               </p>
               {!availableArticles.length && (
                 <p className="wc-help">
-                  請先喺品牌知識庫匯入網站 FAQ，或將資料設為可供網站 C
+                  請先喺品牌知識庫匯入網站 FAQ，或將資料設為可供網站 K
                   使用並批核。
                 </p>
               )}
@@ -671,14 +671,14 @@ export default function WebChatSettings({
             }
           >
             <header>
-              <span className="wc-preview-icon">
-                <MessageCircle size={22} />
+              <span className="wc-preview-icon" aria-hidden="true">
+                {aiEnabled ? <b>K</b> : <MessageCircle size={22} />}
               </span>
               <div>
                 <strong>{name || "你嘅品牌"}</strong>
                 <small>
                   {aiEnabled
-                    ? "C · AI 助理與客服團隊"
+                    ? "K · AI 助理與客服團隊"
                     : "留言後，同事會喺呢度回覆"}
                 </small>
               </div>
@@ -693,7 +693,7 @@ export default function WebChatSettings({
                   </div>
                   <p className="wc-preview-visitor">想了解你哋嘅服務</p>
                   <p>
-                    <small>C · AI 助理</small>
+                    <small>K · AI 助理</small>
                     <br />
                     我可以幫你介紹服務，亦可以交畀同事繼續跟進。
                   </p>

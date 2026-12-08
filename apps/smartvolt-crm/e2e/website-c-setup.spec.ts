@@ -81,7 +81,7 @@ async function mount(
   await page.route("**/__website_c_setup__", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C 網站設定</title><style>body{margin:0;background:#f8fafc;font-family:system-ui,sans-serif}${readFileSync("src/components/web-chat/web-chat.css", "utf8")}</style><main id="fixture"></main><script>window.fixtureSettings=${JSON.stringify(data)};${bundle}</script></html>`,
+      body: `<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 網站設定</title><style>body{margin:0;background:#f8fafc;font-family:system-ui,sans-serif}${readFileSync("src/components/web-chat/web-chat.css", "utf8")}</style><main id="fixture"></main><script>window.fixtureSettings=${JSON.stringify(data)};${bundle}</script></html>`,
     }),
   );
   await page.goto("/__website_c_setup__");
@@ -102,7 +102,10 @@ test("customers select a palette or exact brand color, preview it and save only 
     "rgb(0, 0, 0)",
   );
   await page.getByLabel("品牌色碼", { exact: true }).fill("#166534");
-  await page.getByLabel("C 自動介紹及回答問題", { exact: false }).check();
+  await page.getByLabel("K 自動介紹及回答問題", { exact: false }).check();
+  await expect(page.locator(".wc-preview header small")).toHaveText(
+    "K · AI 助理與客服團隊",
+  );
   await page.getByRole("button", { name: "儲存接待設定", exact: true }).click();
   await expect.poll(() => f.calls.length).toBe(1);
   expect(f.calls[0]).toMatchObject({
@@ -111,6 +114,7 @@ test("customers select a palette or exact brand color, preview it and save only 
     accentColor: "#166534",
     aiEnabled: true,
     aiKnowledgeMode: "brand_public",
+    greeting: "你好，我係 C，可以幫你介紹服務。",
   });
   await expect(page.locator(".wc-preview header")).toHaveCSS(
     "background-color",
@@ -125,7 +129,7 @@ test("35 public articles save and reload automatically with no article checklist
   await expect(
     page.locator('.wc-knowledge input[type="checkbox"]'),
   ).toHaveCount(0);
-  await page.getByLabel("C 自動介紹及回答問題", { exact: false }).check();
+  await page.getByLabel("K 自動介紹及回答問題", { exact: false }).check();
   await page.getByRole("button", { name: "儲存接待設定", exact: true }).click();
   await expect.poll(() => f.calls.length).toBe(1);
   expect(f.calls[0]).toMatchObject({
@@ -136,7 +140,7 @@ test("35 public articles save and reload automatically with no article checklist
   await expect(page.getByText("有未儲存改動", { exact: true })).toHaveCount(0);
   await page.reload();
   await expect(
-    page.getByLabel("C 自動介紹及回答問題", { exact: false }),
+    page.getByLabel("K 自動介紹及回答問題", { exact: false }),
   ).toBeChecked();
   await expect(page.getByText("35 篇可用知識", { exact: true })).toBeVisible();
   await page.screenshot({
@@ -178,7 +182,7 @@ test("installation is one combined snippet and one verified activation command",
   await expect.poll(() => f.calls.length).toBe(1);
   expect(f.calls[0]).toMatchObject({ action: "activate", id, revision: 1 });
   await expect(
-    page.getByText("網站聊天已啟用，C 會按你嘅接待設定運作。"),
+    page.getByText("網站聊天已啟用，K 會按你嘅接待設定運作。"),
   ).toBeVisible();
 });
 test("mobile setup retains accessible controls, readable preview and no horizontal overflow", async ({

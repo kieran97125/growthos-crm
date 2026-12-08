@@ -11,7 +11,7 @@ export const chatVisitorScript = String.raw`
   const seen = new Set();
   $('brand').textContent = config.name;
   $('greeting').textContent = config.greeting;
-  $('subtitle').textContent = config.aiEnabled ? 'C · AI 助理與客服團隊' : '留言後，同事會喺呢度回覆';
+  $('subtitle').textContent = config.aiEnabled ? 'K · AI 助理與客服團隊' : '留言後，同事會喺呢度回覆';
   $('quick').hidden = !config.aiEnabled;
   function persist() { try { sessionStorage.setItem(key, JSON.stringify({...session, pending})); } catch {} }
   try { session = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch {}
@@ -67,7 +67,7 @@ export const chatVisitorScript = String.raw`
     box.className = 'message ' + (message.direction === 'incoming' ? 'incoming' : 'outgoing') + (message.sender === 'c' ? ' c' : '');
     const text = document.createElement('div'); text.textContent = message.body; box.appendChild(text);
     const by = document.createElement('div'); by.className = 'byline';
-    const speaker = message.direction === 'incoming' ? '你' : message.sender === 'c' ? 'C · AI 助理' : message.actorName || config.name;
+    const speaker = message.direction === 'incoming' ? '你' : message.sender === 'c' ? 'K · AI 助理' : message.actorName || config.name;
     by.textContent = speaker + ' · ' + new Date(message.createdAt).toLocaleTimeString('zh-HK', {hour:'2-digit', minute:'2-digit'});
     box.appendChild(by); $('messages').appendChild(box); after = Math.max(after, message.sequence);
     $('messages').scrollTop = $('messages').scrollHeight;
@@ -81,8 +81,8 @@ export const chatVisitorScript = String.raw`
       closed = data.status === 'closed'; humanOnly = data.preference === 'human_only';
       $('restart').hidden = !closed;
       $('waiting').hidden = !data.humanWaiting || closed;
-      $('state').textContent = closed ? '呢段對話已結束' : humanOnly ? '已選擇只由真人回覆；C 會等候' :
-        ['queued','running'].includes(data.aiState) ? 'C 正在了解你嘅問題…' : data.cPaused ? '同事正在接待；C 暫停回覆' :
+      $('state').textContent = closed ? '呢段對話已結束' : humanOnly ? '已選擇只由真人回覆；K 會等候' :
+        ['queued','running'].includes(data.aiState) ? 'K 正在了解你嘅問題…' : data.cPaused ? '同事正在接待；K 暫停回覆' :
         '訊息已保存；回覆會喺呢度顯示';
       controls();
       if (!pending) error('');
@@ -110,8 +110,8 @@ export const chatVisitorScript = String.raw`
   $('retry').addEventListener('click', () => send());
   $('features').addEventListener('click', () => send('message', '想了解你哋嘅服務同功能。'));
   $('human').addEventListener('click', () => send('human', '我想同真人客服傾。'));
-  $('human-only').addEventListener('click', () => send('human_only', '我想只由真人回覆，請 C 暫時等候。'));
-  $('resume').addEventListener('click', () => send('resume_c', 'C 可以繼續幫我解答問題，真人請求請保留。'));
+  $('human-only').addEventListener('click', () => send('human_only', '我想只由真人回覆，請 K 暫時等候。'));
+  $('resume').addEventListener('click', () => send('resume_c', 'K 可以繼續幫我解答問題，真人請求請保留。'));
   $('restart').addEventListener('click', () => { try { sessionStorage.removeItem(key); } catch {} location.reload(); });
   $('body').addEventListener('input', controls);
   function close() { window.parent.postMessage({type:'convelta:close'}, config.origin); }

@@ -217,7 +217,7 @@ export default function BrandKnowledge({
                 rows={7}
                 maxLength={5000}
                 defaultValue={editing.content}
-                placeholder="寫低你想 C 使用嘅答案。"
+                placeholder="寫低你想 K 使用嘅答案。"
               />
             </label>
             <label>
@@ -229,11 +229,11 @@ export default function BrandKnowledge({
               >
                 <option value="inherit">沿用原有公開範圍</option>
                 <option value="internal">只供團隊內部使用</option>
-                <option value="public">可供網站 C 向訪客解答</option>
+                <option value="public">可供網站 K 向訪客解答</option>
               </select>
             </label>
             <p className="wi-hint">
-              公開知識儲存後，使用自動同步嘅網站 C 會採用最新版本。
+              公開知識儲存後，使用自動同步嘅網站 K 會採用最新版本。
             </p>
             {error && (
               <p role="alert" className="wi-error">

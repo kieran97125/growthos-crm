@@ -21,7 +21,7 @@ import {
   X,
   ClipboardCopy,
 } from "lucide-react";
-import { BrandMark } from "@/components/BrandMark";
+import { AssistantMark } from "@/components/AssistantMark";
 import type { CopilotAnswer, Observation, Task } from "@/lib/copilot/model";
 import { useCopilot } from "./CopilotProvider";
 const time = (v: string) =>
@@ -143,7 +143,7 @@ function Signal({
             onUse?.();
           }}
         >
-          同 C 一齊做
+          同 K 一齊做
           <ArrowUpRight size={14} />
         </button>
         <button
@@ -358,7 +358,7 @@ export default function CopilotSurface({
       {!compact && (
         <nav className="cc-workroom-tabs" aria-label="AI 工作室功能">
           <Link href={`${base}/crm/ai`} aria-current="page">
-            C 工作台
+            K 工作台
           </Link>
           <Link href={`${base}/crm/ai?mode=replies`}>回覆測試</Link>
           <Link href={`${base}/crm?view=bot`}>核准知識</Link>
@@ -370,11 +370,11 @@ export default function CopilotSurface({
       >
         <aside
           className={`cc-history ${mobileList ? "is-open" : ""}`}
-          aria-label="C 任務記憶"
+          aria-label="K 任務記憶"
         >
           <div className="cc-history-heading">
             <b>
-              <BrandMark size={24} />C
+              <AssistantMark size={24} />K
             </b>
             <button
               onClick={() => setMobileList(false)}
@@ -482,7 +482,7 @@ export default function CopilotSurface({
             </button>
           </div>
         </aside>
-        <section className="cc-main" aria-label="C 工作台">
+        <section className="cc-main" aria-label="K 工作台">
           <div className="cc-top-line">
             <button
               className="cc-show-list"
@@ -494,7 +494,7 @@ export default function CopilotSurface({
             <button
               ref={observationToggle}
               className="cc-show-observations"
-              aria-label="開啟 C 工作觀察"
+              aria-label="開啟 K 工作觀察"
               aria-expanded={showObservations}
               onClick={() => setShowObservations(true)}
             >
@@ -507,7 +507,7 @@ export default function CopilotSurface({
             {(b?.brands.length ?? 0) > 1 && (
               <select
                 className="cc-brand-scope"
-                aria-label="C 分析品牌"
+                aria-label="K 分析品牌"
                 disabled={c.busy || !!c.context.customerId || !!c.pending}
                 value={c.context.brandId ?? ""}
                 onChange={(e) => c.setBrand(e.target.value)}
@@ -521,7 +521,7 @@ export default function CopilotSurface({
               </select>
             )}
             <button
-              aria-label="重新核對 C 工作資料"
+              aria-label="重新核對 K 工作資料"
               disabled={c.loading || c.busy}
               onClick={() => void c.refresh()}
             >
@@ -584,16 +584,16 @@ export default function CopilotSurface({
                 {!messages.length && !c.pending ? (
                   <div className="cc-welcome">
                     <div className="cc-hero-mark">
-                      <BrandMark size={66} />
+                      <AssistantMark size={66} />
                       <i>
                         <Sparkles size={14} />
                       </i>
                     </div>
                     <p>你好，{name}。</p>
                     <h1>
-                      下一步，<span>交畀 C。</span>
+                      下一步，<span>交畀 K。</span>
                     </h1>
-                    <div className="cc-category" aria-label="C 協助方向">
+                    <div className="cc-category" aria-label="K 協助方向">
                       {(
                         [
                           ["activity", "建立活動", Sparkles],
@@ -631,8 +631,8 @@ export default function CopilotSurface({
                       <article className={`cc-message is-${m.role}`} key={m.id}>
                         {m.role === "assistant" && (
                           <div className="cc-message-author">
-                            <BrandMark size={23} />
-                            <b>C</b>
+                            <AssistantMark size={23} />
+                            <b>K</b>
                           </div>
                         )}
                         {m.role === "assistant" && m.result ? (
@@ -658,8 +658,8 @@ export default function CopilotSurface({
                         <span />
                         <small>
                           {c.pending?.proactive
-                            ? "C 正在整理新觀察…"
-                            : "C 正在核對資料、串連上下文…"}
+                            ? "K 正在整理新觀察…"
+                            : "K 正在核對資料、串連上下文…"}
                         </small>
                       </div>
                     )}
@@ -704,7 +704,7 @@ export default function CopilotSurface({
                         void c.act({ action: "configure", enabled: true })
                       }
                     >
-                      啟用 C
+                      啟用 K
                     </button>
                   )}
                 </div>
@@ -720,7 +720,7 @@ export default function CopilotSurface({
                   className="sr-only"
                   htmlFor={compact ? "c-dock-message" : "c-workroom-message"}
                 >
-                  同 C 講你想做到乜
+                  同 K 講你想做到乜
                 </label>
                 <textarea
                   ref={input}
@@ -729,8 +729,8 @@ export default function CopilotSurface({
                   onChange={(e) => c.setComposer(e.target.value)}
                   placeholder={
                     c.context.customerId
-                      ? "同 C 傾目前呢位客，或者任何營運問題…"
-                      : "問 C，或者講低你嘅想法…"
+                      ? "同 K 傾目前呢位客，或者任何營運問題…"
+                      : "問 K，或者講低你嘅想法…"
                   }
                   maxLength={2000}
                   rows={3}
@@ -750,13 +750,13 @@ export default function CopilotSurface({
                 <div>
                   <span>
                     <Sparkles size={12} />
-                    {c.context.customerId ? "目前客戶" : "C"}
+                    {c.context.customerId ? "目前客戶" : "K"}
                     {b ? ` · ${b.ai.used}/${b.ai.limit}` : ""}
                   </span>
                   <button
                     type="submit"
                     className="cc-send"
-                    aria-label="交畀 C 處理"
+                    aria-label="交畀 K 處理"
                     disabled={!canGenerate || !c.composer.trim() || busyLocked}
                   >
                     <ArrowUp size={18} />
@@ -768,7 +768,7 @@ export default function CopilotSurface({
         </section>
         <aside
           className={`cc-observations${showObservations ? " is-open" : ""}`}
-          aria-label="C 工作觀察"
+          aria-label="K 工作觀察"
         >
           <div className="cc-observations-heading">
             <span>
@@ -777,7 +777,7 @@ export default function CopilotSurface({
             </span>
             <button
               className="cc-close-observations"
-              aria-label="返回 C 對話"
+              aria-label="返回 K 對話"
               onClick={() => {
                 setShowObservations(false);
                 observationToggle.current?.focus();

@@ -50,7 +50,7 @@ export function chatFailure(error: { code?: string; message?: string } | null) {
     throw new AccessError("請先完成每個網站嘅網域驗證，再啟用聊天窗。", 409);
   if (/chat_public_knowledge_required/.test(message))
     throw new AccessError(
-      "品牌暫未有可用公開知識。請先匯入並批核網站 FAQ，或將知識設為可供網站 C 使用。",
+      "品牌暫未有可用公開知識。請先匯入並批核網站 FAQ，或將知識設為可供網站 K 使用。",
       409,
     );
   if (/chat_settings_invalid/.test(message))
@@ -60,11 +60,11 @@ export function chatFailure(error: { code?: string; message?: string } | null) {
     );
   if (/chat_ai_owner_required/.test(message))
     throw new AccessError(
-      "只有公司擁有人可以設定 C 嘅公開知識及自動回覆。",
+      "只有公司擁有人可以設定 K 嘅公開知識及自動回覆。",
       403,
     );
   if (/chat_ai_unavailable|chat_ai_disabled/.test(message))
-    throw new AccessError("請先喺公司 AI 設定啟用 AI，再開啟網站 C。", 409);
+    throw new AccessError("請先喺公司 AI 設定啟用 AI，再開啟網站 K。", 409);
   if (/chat_already_claimed/.test(message))
     throw new AccessError("呢段對話已有同事接待，請由管理員調整。", 409);
   if (/chat_expired/.test(message))

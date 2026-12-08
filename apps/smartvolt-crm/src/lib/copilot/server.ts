@@ -34,7 +34,7 @@ function checked(error: { message?: string; code?: string } | null) {
   if (/daily_limit/.test(text))
     throw new AccessError("今日 AI 用量已達上限，香港時間午夜後重設。", 429);
   if (/copilot_quiet/.test(text))
-    throw new AccessError("C 會留返空間畀你，稍後再提供新觀察。", 429);
+    throw new AccessError("K 會留返空間畀你，稍後再提供新觀察。", 429);
   if (
     /context_changed|idempotency|ai_busy/.test(text) ||
     error.code === "23505"
@@ -44,7 +44,7 @@ function checked(error: { message?: string; code?: string } | null) {
     throw new AccessError("公司 AI 已暫停，請由擁有人啟用。", 409);
   if (error.code === "P0002")
     throw new AccessError("找不到此任務或記錄。", 404);
-  throw new AccessError("C 暫時未能讀取完整工作資料，請稍後再試。", 503);
+  throw new AccessError("K 暫時未能讀取完整工作資料，請稍後再試。", 503);
 }
 async function access(companyId: string, context: CopilotContext) {
   z.uuid().parse(companyId);
@@ -369,7 +369,7 @@ export async function askCopilot(companyId: string, raw: unknown) {
       (o) => o.key === request.signalKey && o.kind !== "setup",
     );
     if (!signal)
-      throw new AccessError("呢個觀察已更新，C 會以最新資料再判斷。", 409);
+      throw new AccessError("呢個觀察已更新，K 會以最新資料再判斷。", 409);
     request.message = signal.prompt;
   }
   const claim = await a.db.rpc("sv_copilot_claim", {

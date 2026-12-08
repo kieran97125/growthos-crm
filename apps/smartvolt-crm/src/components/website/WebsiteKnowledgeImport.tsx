@@ -232,7 +232,7 @@ export default function WebsiteKnowledgeImport({
         <p className="wi-success" role="status">
           <CheckCircle2 size={16} />
           {job.added || job.refreshed
-            ? `已整理 ${job.added + job.refreshed} 條 FAQ，C 可以使用。`
+            ? `已整理 ${job.added + job.refreshed} 條 FAQ，K 可以使用。`
             : "網站資料已更新。"}
         </p>
       )}

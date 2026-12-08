@@ -42,7 +42,7 @@ test.beforeAll(async () => {
  function Customer(){useWorkspaceCustomer('crm',{contactId:'customer-one',brandId:'main'});const[data,setData]=useState(initial);
  useEffect(()=>{const reload=()=>fetch('/api/companies/'+company+'/customers?id=customer-one').then(r=>r.json()).then(setData);window.addEventListener('convelta:data-changed',reload);return()=>window.removeEventListener('convelta:data-changed',reload)},[]);
  return <main className='synthetic-customer'><CustomerPanel data={data} companyId={company} hasPos canEdit busy={false} mutate={async()=>true}/><AIDraft context={{companyId:company,brandId:'main',source:'meta',threadId:'${thread}'}}/></main>}
- function App(){const[url,setUrl]=useState(new URL(location.href));return <div onClickCapture={e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')?.startsWith(base)){e.preventDefault();e.stopPropagation();const u=new URL(a.href);history.pushState(null,'',u);setUrl(u)}}}><CompanyWorkspaceChrome companyId={company} companyName='C acceptance · synthetic' actorName='Synthetic owner' actorId='synthetic-owner' products={['crm','pos']} location={{pathname:url.pathname,search:url.search}}>{url.pathname.endsWith('/customers')?<Customer/>:url.pathname.endsWith('/ai')||url.pathname.endsWith('/copilot')?<Workroom/>:<main className='synthetic-home'><h1>工作區 · synthetic</h1><p>瀏覽器測試資料，唔係正式客戶紀錄。</p><label>正在輸入<input aria-label='測試中正在輸入' data-copilot-activity='replying'/></label></main>}</CompanyWorkspaceChrome></div>}
+ function App(){const[url,setUrl]=useState(new URL(location.href));return <div onClickCapture={e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')?.startsWith(base)){e.preventDefault();e.stopPropagation();const u=new URL(a.href);history.pushState(null,'',u);setUrl(u)}}}><CompanyWorkspaceChrome companyId={company} companyName='K acceptance · synthetic' actorName='Synthetic owner' actorId='synthetic-owner' products={['crm','pos']} location={{pathname:url.pathname,search:url.search}}>{url.pathname.endsWith('/customers')?<Customer/>:url.pathname.endsWith('/ai')||url.pathname.endsWith('/copilot')?<Workroom/>:<main className='synthetic-home'><h1>工作區 · synthetic</h1><p>瀏覽器測試資料，唔係正式客戶紀錄。</p><label>正在輸入<input aria-label='測試中正在輸入' data-copilot-activity='replying'/></label></main>}</CompanyWorkspaceChrome></div>}
  createRoot(document.getElementById('fixture')).render(<App/>);
  `,
       },
@@ -171,7 +171,7 @@ async function fixture(
         };
       await route.fulfill({
         json: {
-          companyName: "C acceptance · synthetic",
+          companyName: "K acceptance · synthetic",
           actorName: "Synthetic owner",
           context,
           observations: observations(data, context, feedback),
@@ -313,7 +313,7 @@ async function fixture(
   const vars = Object.entries(BRAND_CSS)
     .map(([k, v]) => k + ":" + v)
     .join(";");
-  const html = `<!doctype html><html lang="zh-HK"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>C acceptance · synthetic</title><style>:root{${vars}}*{box-sizing:border-box}body{margin:0;font-family:Arial,'Noto Sans CJK TC',sans-serif}button,input,textarea,select{font:inherit}.synthetic-home{padding:30px}.synthetic-customer{display:grid;grid-template-columns:minmax(300px,430px) minmax(300px,500px);gap:25px;padding:24px}@media(max-width:760px){.synthetic-customer{display:block;padding:18px}}${style}</style></head><body><div id="fixture"></div><script>${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
+  const html = `<!doctype html><html lang="zh-HK"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>K acceptance · synthetic</title><style>:root{${vars}}*{box-sizing:border-box}body{margin:0;font-family:Arial,'Noto Sans CJK TC',sans-serif}button,input,textarea,select{font:inherit}.synthetic-home{padding:30px}.synthetic-customer{display:grid;grid-template-columns:minmax(300px,430px) minmax(300px,500px);gap:25px;padding:24px}@media(max-width:760px){.synthetic-customer{display:block;padding:18px}}${style}</style></head><body><div id="fixture"></div><script>${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
   await page.route(`**/company/${company}/**`, (route) =>
     route.fulfill({ contentType: "text/html", body: html }),
   );
@@ -326,14 +326,14 @@ async function fixture(
   };
 }
 for (const mobile of [false, true])
-  test(`${mobile ? "mobile" : "desktop"}: C workroom prepares a durable campaign draft with evidence and no external send`, async ({
+  test(`${mobile ? "mobile" : "desktop"}: K workroom prepares a durable campaign draft with evidence and no external send`, async ({
     page,
   }, info) => {
     if (mobile) await page.setViewportSize({ width: 390, height: 844 });
     const state = await fixture(page);
     await page.goto(base + "/crm/ai");
     await expect(
-      page.getByRole("heading", { name: /下一步，\s*交畀 C。/ }),
+      page.getByRole("heading", { name: /下一步，\s*交畀 K。/ }),
     ).toBeVisible();
     expect(
       (
@@ -347,9 +347,9 @@ for (const mobile of [false, true])
       fullPage: true,
       animations: "disabled",
     });
-    const input = page.getByRole("textbox", { name: "同 C 講你想做到乜" });
+    const input = page.getByRole("textbox", { name: "同 K 講你想做到乜" });
     await input.fill("幫我建立一個再互動活動");
-    await page.getByRole("button", { name: "交畀 C 處理" }).click();
+    await page.getByRole("button", { name: "交畀 K 處理" }).click();
     await expect(
       page.getByRole("heading", { name: "停滯查詢再互動" }),
     ).toBeVisible();
@@ -369,13 +369,13 @@ for (const mobile of [false, true])
     await expect(input).toBeInViewport();
     if (mobile) {
       await page
-        .getByRole("button", { name: "開啟 C 工作觀察", exact: true })
+        .getByRole("button", { name: "開啟 K 工作觀察", exact: true })
         .click();
       await expect(
-        page.getByRole("complementary", { name: "C 工作觀察", exact: true }),
+        page.getByRole("complementary", { name: "K 工作觀察", exact: true }),
       ).toBeVisible();
       await page
-        .getByRole("button", { name: "返回 C 對話", exact: true })
+        .getByRole("button", { name: "返回 K 對話", exact: true })
         .click();
       await expect(input).toBeInViewport();
     }
@@ -394,7 +394,7 @@ for (const mobile of [false, true])
     expect(axe.violations).toEqual([]);
   });
 for (const mobile of [false, true])
-  test(`${mobile ? "mobile" : "desktop"}: floating C retains its unsent composer across modules and restores focus`, async ({
+  test(`${mobile ? "mobile" : "desktop"}: floating K retains its unsent composer across modules and restores focus`, async ({
     page,
   }, info) => {
     if (mobile) await page.setViewportSize({ width: 390, height: 844 });
@@ -413,10 +413,10 @@ for (const mobile of [false, true])
     );
     expect(bounds!.x).toBeGreaterThan(viewport.width - 100);
     await page
-      .getByRole("button", { name: "開啟 C 全能助手", exact: true })
+      .getByRole("button", { name: "開啟 K 全能助手", exact: true })
       .click();
     const dock = page.getByRole("complementary", {
-      name: "C 全能助手",
+      name: "K 全能助手",
       exact: true,
     });
     await expect(dock).toBeInViewport();
@@ -447,16 +447,16 @@ for (const mobile of [false, true])
     await page.keyboard.press("Escape");
     await expect(dock).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "開啟 C 全能助手", exact: true }),
+      page.getByRole("button", { name: "開啟 K 全能助手", exact: true }),
     ).toBeFocused();
   });
-test("C observes without a click, remembers a snooze after reload and does not send anything", async ({
+test("K observes without a click, remembers a snooze after reload and does not send anything", async ({
   page,
 }) => {
   const state = await fixture(page);
   await page.goto(base + "/crm");
   const peek = page.getByRole("complementary", {
-    name: "C 主動觀察",
+    name: "K 主動觀察",
     exact: true,
   });
   await expect(peek).toBeVisible({ timeout: 15000 });
@@ -473,7 +473,7 @@ test("C observes without a click, remembers a snooze after reload and does not s
     1,
   );
 });
-test("desktop C drag is distinct from click, persists across reload, and supports keyboard placement", async ({
+test("desktop K drag is distinct from click, persists across reload, and supports keyboard placement", async ({
   page,
 }, info) => {
   const state = await fixture(page, { empty: true });
@@ -509,12 +509,12 @@ test("desktop C drag is distinct from click, persists across reload, and support
   await expect(dock).toHaveCSS("opacity", "1");
   const panel = (await dock.boundingBox())!;
   expect(panel.x).toBeLessThan(400);
-  await dock.getByRole("textbox").fill("保留內容，再移動 C");
+  await dock.getByRole("textbox").fill("保留內容，再移動 K");
   await page
     .getByRole("navigation", { name: "CRM 功能", exact: true })
     .getByRole("link", { name: "AI 助理", exact: true })
     .click();
-  await expect(dock.getByRole("textbox")).toHaveValue("保留內容，再移動 C");
+  await expect(dock.getByRole("textbox")).toHaveValue("保留內容，再移動 K");
   expect((await launcher.boundingBox())!.x).toBeCloseTo(moved.x, 0);
   await page.screenshot({
     path: info.outputPath("desktop-c-repositioned.png"),
@@ -533,7 +533,7 @@ test("desktop C drag is distinct from click, persists across reload, and support
 });
 test.describe("touch placement", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
-  test("C follows a real touch drag, cancels safely and restores its portrait position after rotation", async ({
+  test("K follows a real touch drag, cancels safely and restores its portrait position after rotation", async ({
     page,
   }, info) => {
     const state = await fixture(page, { empty: true });
@@ -662,10 +662,10 @@ test.describe("touch placement", () => {
       .getByRole("link", { name: "AI 助理", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: /下一步，\s*交畀 C。/ }),
+      page.getByRole("heading", { name: /下一步，\s*交畀 K。/ }),
     ).toBeVisible();
     await expect(
-      page.getByRole("textbox", { name: "同 C 講你想做到乜" }),
+      page.getByRole("textbox", { name: "同 K 講你想做到乜" }),
     ).toBeInViewport();
     await page.screenshot({
       path: info.outputPath("mobile-c-repositioned.png"),
@@ -687,13 +687,13 @@ test("typing is not interrupted, and a new company never gets fabricated convers
   await expect(page.locator(".cc-peek")).toHaveCount(0);
   expect(state.askCalls()).toHaveLength(0);
   await page
-    .getByRole("button", { name: "開啟 C 全能助手", exact: true })
+    .getByRole("button", { name: "開啟 K 全能助手", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "開啟 C 工作觀察", exact: true })
+    .getByRole("button", { name: "開啟 K 工作觀察", exact: true })
     .click();
   const observations = page.getByRole("complementary", {
-    name: "C 工作觀察",
+    name: "K 工作觀察",
     exact: true,
   });
   await expect(
@@ -716,14 +716,14 @@ test("native customer tagging exposes an explanation and a review step before ap
   await page.getByRole("textbox", { name: "標籤（用「、」分隔）" }).focus();
   await expect(page.locator(".cc-tag-inline")).toBeVisible();
   await page
-    .getByRole("button", { name: "開啟 C 全能助手", exact: true })
+    .getByRole("button", { name: "開啟 K 全能助手", exact: true })
     .click();
   const dock = page.getByRole("complementary", {
-    name: "C 全能助手",
+    name: "K 全能助手",
     exact: true,
   });
   await dock
-    .getByRole("button", { name: "開啟 C 工作觀察", exact: true })
+    .getByRole("button", { name: "開啟 K 工作觀察", exact: true })
     .click();
   await dock.getByRole("button", { name: "檢視加「預約意向」" }).click();
   expect(state.customer.tags).toHaveLength(0);
@@ -761,9 +761,9 @@ test("an uncertain response reuses the same request and cannot create duplicate 
   const state = await fixture(page, { loseFirstResponse: true });
   await page.goto(base + "/crm/ai");
   await page
-    .getByRole("textbox", { name: "同 C 講你想做到乜" })
+    .getByRole("textbox", { name: "同 K 講你想做到乜" })
     .fill("幫我整理下一步");
-  await page.getByRole("button", { name: "交畀 C 處理" }).click();
+  await page.getByRole("button", { name: "交畀 K 處理" }).click();
   await page
     .getByRole("button", { name: "核對同一個 AI 請求", exact: true })
     .click();
@@ -784,9 +784,9 @@ test("AI response rendering ignores injected HTML and remote image beacons", asy
   await fixture(page, { unsafe: true });
   await page.goto(base + "/crm/ai");
   await page
-    .getByRole("textbox", { name: "同 C 講你想做到乜" })
+    .getByRole("textbox", { name: "同 K 講你想做到乜" })
     .fill("排版測試");
-  await page.getByRole("button", { name: "交畀 C 處理" }).click();
+  await page.getByRole("button", { name: "交畀 K 處理" }).click();
   await expect(page.locator(".cc-answer-text strong")).toHaveText("安全測試");
   await expect(
     page.getByRole("link", { name: "已核准來源", exact: true }),
@@ -797,7 +797,7 @@ test("AI response rendering ignores injected HTML and remote image beacons", asy
   ).toHaveCount(0);
   expect(external).toEqual([]);
 });
-test("a slow C read does not block navigation or the company header", async ({
+test("a slow K read does not block navigation or the company header", async ({
   page,
 }) => {
   let release!: () => void;
@@ -811,7 +811,7 @@ test("a slow C read does not block navigation or the company header", async ({
     .getByRole("link", { name: "AI 助理", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: /下一步，\s*交畀 C。/ }),
+    page.getByRole("heading", { name: /下一步，\s*交畀 K。/ }),
   ).toBeVisible();
   await expect(page.locator(".cq-header")).toBeVisible();
   release();

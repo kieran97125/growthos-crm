@@ -102,7 +102,7 @@ export default function AIStudio({
       <div className="ai-studio-body">
         {chrome && (
           <nav className="cq-ai-links" aria-label="AI 工作室功能">
-            <Link href={`/company/${companyId}/crm/ai`}>C 工作台</Link>
+            <Link href={`/company/${companyId}/crm/ai`}>K 工作台</Link>
             <Link
               aria-current="page"
               href={`/company/${companyId}/crm/ai?mode=replies`}

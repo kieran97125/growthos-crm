@@ -330,7 +330,7 @@ export default function BotStudio({
                 <summary>接待時段與流程設計</summary>
                 <p>
                   {identity.connected
-                    ? "公司訊息由同事確認後傳送；以下模式供流程設計。網站 C 喺網站聊天設定獨立啟用。"
+                    ? "公司訊息由同事確認後傳送；以下模式供流程設計。網站 K 喺網站聊天設定獨立啟用。"
                     : "喺示範對話測試不同接待模式。"}
                 </p>
                 <fieldset disabled={rulesDisabled}>

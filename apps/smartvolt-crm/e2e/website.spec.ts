@@ -191,7 +191,7 @@ for (const mobile of [false, true])
     page.on("pageerror", (e) => errors.push(e.message));
     const f = await fixture(page);
     await page.getByRole("button", { name: "修改助手名稱" }).click();
-    await expect(page.getByText("已整理 1 條 FAQ，C 可以使用。")).toBeVisible();
+    await expect(page.getByText("已整理 1 條 FAQ，K 可以使用。")).toBeVisible();
     await expect(
       page.locator(".st-bot-sidebar, .st-bot-lab, .st-editor-footer"),
     ).toHaveCount(0);
@@ -254,7 +254,7 @@ test("lost publication response reconciles the same scan once without another im
   const f = await fixture(page, { lost: true });
   await expect(page.getByText(/尚有未儲存改動/)).toBeVisible();
   await page.getByRole("button", { name: "重試儲存", exact: true }).click();
-  await expect(page.getByText("已整理 1 條 FAQ，C 可以使用。")).toBeVisible();
+  await expect(page.getByText("已整理 1 條 FAQ，K 可以使用。")).toBeVisible();
   expect(f.ids).toHaveLength(2);
   expect(new Set(f.ids).size).toBe(1);
   expect(f.state().studio.articles).toHaveLength(1);
@@ -263,7 +263,7 @@ test("a completed FAQ scan resumes publication on return without approval", asyn
   page,
 }) => {
   const f = await fixture(page, { ready: true });
-  await expect(page.getByText("已整理 1 條 FAQ，C 可以使用。")).toBeVisible();
+  await expect(page.getByText("已整理 1 條 FAQ，K 可以使用。")).toBeVisible();
   expect(f.ids).toHaveLength(1);
   expect(f.state().studio.articles[0].status).toBe("approved");
 });

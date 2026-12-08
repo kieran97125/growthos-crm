@@ -450,7 +450,7 @@ export default function WebChatInbox({
                 </>
               )}
             </div>
-            <section className="wc-concierge" aria-label="C 接待重點">
+            <section className="wc-concierge" aria-label="K 接待重點">
               <div className="wc-concierge-title">
                 <strong>接待重點</strong>
                 <span>
@@ -470,7 +470,7 @@ export default function WebChatInbox({
               <p>
                 <strong>{thread.intent || "需要進一步了解"}</strong>
                 {thread.intentBasis === "inferred"
-                  ? " · C 推斷，請核對"
+                  ? " · K 推斷，請核對"
                   : thread.intentBasis === "stated"
                     ? " · 按客人訊息整理"
                     : ""}
@@ -487,10 +487,10 @@ export default function WebChatInbox({
                   {thread.preference === "human_only"
                     ? "客人已選只由真人回覆"
                     : thread.cPaused
-                      ? "C 已暫停"
+                      ? "K 已暫停"
                       : thread.aiEnabled
-                        ? "C 可繼續補答"
-                        : "C 自動回覆未開啟"}
+                        ? "K 可繼續補答"
+                        : "K 自動回覆未開啟"}
                 </span>
                 {conversation.data?.canReply && thread.status === "open" && (
                   <>
@@ -511,7 +511,7 @@ export default function WebChatInbox({
                           void action(thread.cPaused ? "resumeC" : "pauseC")
                         }
                       >
-                        {thread.cPaused ? "恢復 C 補答" : "暫停 C 補答"}
+                        {thread.cPaused ? "恢復 K 補答" : "暫停 K 補答"}
                       </button>
                     )}
                   </>
@@ -615,7 +615,7 @@ export default function WebChatInbox({
                       {m.direction === "incoming"
                         ? thread.visitorName
                         : m.sender === "c"
-                          ? "C · AI 助理"
+                          ? "K · AI 助理"
                           : m.actorName}{" "}
                       · {time(m.createdAt)}
                     </small>
